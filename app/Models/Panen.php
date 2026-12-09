@@ -8,15 +8,12 @@ class Panen extends Model
 {
     protected $table = 'panen';
 
-    protected $fillable = ['budidaya_id', 'tanggal_panen', 'jumlah_buah', 'berat_total_kg', 'grade', 'catatan'];
+    protected $fillable = ['rumah_tanam_id', 'tanggal', 'berat_kg', 'catatan'];
 
-    protected function casts(): array
-    {
-        return ['tanggal_panen' => 'date', 'berat_total_kg' => 'decimal:2'];
-    }
+    protected $casts = ['tanggal' => 'date'];
 
-    public function budidaya()
+    public function rumahTanam()
     {
-        return $this->belongsTo(Budidaya::class);
+        return $this->belongsTo(RumahTanam::class);
     }
 }

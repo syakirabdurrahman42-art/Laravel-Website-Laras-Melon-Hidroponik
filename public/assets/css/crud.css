@@ -1,0 +1,143 @@
+/* ==========================================================
+   Lara's Melon: gaya halaman CRUD (tabel, form, tombol)
+   Dimuat setelah app.css; memakai variabel warna yang sama.
+   ========================================================== */
+
+/* ---------- Kepala halaman & toolbar ---------- */
+.kepala-halaman {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.kepala-halaman h2 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+
+.toolbar { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar-field { display: grid; gap: 6px; font-size: 12.5px; font-weight: 500; min-width: 220px; }
+.toolbar-field.cari { min-width: 280px; flex: 1; max-width: 420px; }
+.halaman .alert { max-width: 760px; }
+
+/* ---------- Tombol inline ---------- */
+.tombol {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 40px; padding: 0 16px;
+    border-radius: 10px;
+    font-size: 13.5px; font-weight: 600;
+    border: 1px solid transparent;
+    transition: background .15s, border-color .15s;
+    white-space: nowrap;
+}
+.tombol-primer { background: var(--hijau-700); color: #fff; }
+.tombol-primer:hover { background: var(--hijau-600); }
+.tombol-garis { background: var(--surface); border-color: var(--line); color: var(--ink); font-weight: 500; }
+.tombol-garis:hover { border-color: var(--hijau-600); }
+.tombol.nonaktif { opacity: .45; pointer-events: none; }
+
+.tombol-mini {
+    width: 34px; height: 34px;
+    display: inline-grid; place-items: center;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    transition: background .15s, color .15s, border-color .15s;
+}
+.tombol-mini:hover { background: var(--hijau-100); color: var(--hijau-700); border-color: var(--hijau-100); }
+.tombol-mini.bahaya:hover { background: var(--merah-bg); color: var(--merah-teks); border-color: var(--merah-bg); }
+
+/* ---------- Kontrol form ---------- */
+.kontrol {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font: inherit; font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+textarea.kontrol { height: auto; padding: 12px 14px; resize: vertical; line-height: 1.5; }
+.kontrol::placeholder { color: #9aaba1; }
+.kontrol:focus { border-color: var(--hijau-600); box-shadow: 0 0 0 3px rgba(39, 122, 85, .15); }
+.ada-error .kontrol { border-color: #d9534f; }
+
+.kontrol-ikon { position: relative; display: block; }
+.kontrol-ikon .icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.kontrol-ikon .kontrol { padding-left: 38px; }
+
+/* ---------- Tabel ---------- */
+.tabel-kartu { padding: 0; overflow: hidden; }
+.tabel-wrap { overflow-x: auto; }
+.tabel { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tabel th {
+    text-align: left; white-space: nowrap;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 16px;
+    background: #f8faf7;
+    border-bottom: 1px solid var(--line);
+}
+.tabel td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tabel tbody tr:last-child td { border-bottom: 0; }
+.tabel tbody tr:hover { background: #fafcf9; }
+.tabel .angka { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabel .aksi { text-align: right; white-space: nowrap; width: 1%; }
+.tabel .aksi form { display: inline; margin-left: 6px; }
+.tabel .lencana { margin-left: 8px; }
+
+.catatan-status { display: block; margin-top: 4px; font-size: 11.5px; color: var(--kuning-teks); }
+.lencana-merah { background: var(--merah-bg); color: var(--merah-teks); }
+
+.sel-produk { display: flex; align-items: center; gap: 12px; min-width: 260px; }
+.sel-produk strong { display: block; }
+.deskripsi-pendek { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.thumb { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--hijau-100); }
+.thumb-kosong { display: grid; place-items: center; color: var(--hijau-700); }
+
+.kosong { display: grid; justify-items: center; gap: 6px; padding: 48px 20px; text-align: center; color: var(--hijau-700); }
+.kosong .tombol { margin-top: 12px; }
+.catatan-batas { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+.paginasi {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 14px 16px; border-top: 1px solid var(--line);
+}
+.paginasi-info { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Form tambah / edit ---------- */
+.tautan-balik {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; color: var(--hijau-700);
+    margin-bottom: 14px;
+}
+.tautan-balik:hover { text-decoration: underline; }
+
+.form-kartu { max-width: 760px; padding: 24px; }
+.form-kartu h2 { font-size: 18px; font-weight: 600; }
+.form-intro { margin: 4px 0 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+.form-grid .field { margin-bottom: 18px; }
+.form-grid label { font-size: 12.5px; }
+.petunjuk { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.form-aksi { display: flex; justify-content: flex-end; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+.unggah { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.unggah-pratinjau {
+    width: 96px; height: 96px; border-radius: 12px;
+    background: var(--hijau-100); color: var(--hijau-700);
+    display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
+}
+.unggah-pratinjau img { width: 100%; height: 100%; object-fit: cover; }
+.unggah input[type="file"] { font-size: 13px; max-width: 100%; }
+
+@media (min-width: 700px) {
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid .penuh { grid-column: 1 / -1; }
+}
+
+@media (max-width: 699px) {
+    .toolbar-field, .toolbar-field.cari { min-width: 100%; max-width: none; }
+    .form-kartu { padding: 18px; }
+    .form-aksi .tombol { flex: 1; }
+}
