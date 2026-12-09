@@ -3,21 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Laras Melon Hidroponik')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#2E7D32">
+    <title>@yield('title', 'Beranda') · Lara's Melon Hidroponik</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="bg-light">
-    <nav class="navbar navbar-dark bg-success px-3">
-        <span class="navbar-brand">Laras Melon Hidroponik</span>
+<body class="publik">
+    <header class="topbar">
+        <a class="brand" href="{{ Route::has('publik.index') ? route('publik.index') : url('/') }}"><span class="brand-logo" aria-hidden="true">🍈</span> Lara's Melon</a>
         @auth
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="btn btn-outline-light btn-sm">Logout</button>
-            </form>
+            <a class="btn btn-sm btn-light" href="{{ Route::has('panel.dashboard') ? route('panel.dashboard') : url('/login') }}">Panel</a>
+        @else
+            <a class="btn btn-sm btn-light" href="{{ Route::has('login') ? route('login') : url('/login') }}">Masuk</a>
         @endauth
-    </nav>
-    <main class="container py-4">
+    </header>
+
+    <main class="container">
+        @include('layouts.flash')
         @yield('content')
     </main>
+
+    <nav class="bottom-nav" aria-label="Menu publik">
+        @if (Route::has('publik.index'))<a href="{{ route('publik.index') }}" @if(request()->routeIs('publik.index')) aria-current="page" @endif><span aria-hidden="true">🏠</span>Beranda</a>@endif
+        @if (Route::has('publik.tentang'))<a href="{{ route('publik.tentang') }}" @if(request()->routeIs('publik.tentang')) aria-current="page" @endif><span aria-hidden="true">🌱</span>Tentang Kami</a>@endif
+        @if (Route::has('publik.hubungi'))<a href="{{ route('publik.hubungi') }}" @if(request()->routeIs('publik.hubungi*')) aria-current="page" @endif><span aria-hidden="true">✉️</span>Hubungi</a>@endif
+    </nav>
+    <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>
