@@ -10,12 +10,14 @@ return new class extends Migration
     {
         Schema::create('panen', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('budidaya_id')->constrained('budidaya')->cascadeOnDelete();
+            $table->foreignId('budidaya_id')->constrained('budidaya')->cascadeOnUpdate()->restrictOnDelete();
+            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->date('tanggal_panen');
             $table->unsignedInteger('jumlah_buah');
             $table->decimal('berat_total_kg', 8, 2);
-            $table->enum('grade', ['A', 'B', 'C']);
-            $table->text('catatan')->nullable();
+            $table->string('kualitas', 10);                 // A | B | C
+            $table->decimal('brix', 4, 1)->nullable();      // tingkat kemanisan, contoh 16.5
+            $table->text('keterangan')->nullable();
             $table->timestamps();
         });
     }

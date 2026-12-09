@@ -1,25 +1,45 @@
-@extends('layouts.app')
+@extends('layouts.publik')
 @section('title', 'Tentang Kami')
 @section('content')
-@php($tentang = $konten->get('tentang_kami') ?? null)
-@if (! $tentang)
-    <div class="card empty">Informasi belum tersedia.</div>
-@else
-    <section class="card">
-        @if ($tentang->gambar)<img class="cover" src="{{ asset('storage/'.$tentang->gambar) }}" alt="Foto Lara's Melon Hidroponik">@endif
-        <h1>{{ $tentang->judul }}</h1>
-        {!! nl2br(e($tentang->isi)) !!}
-    </section>
-    <section class="card">
-        <h2>{{ $konten->get('visi')->judul ?? 'Visi' }}</h2>
-        <p>{{ $konten->get('visi')->isi ?? '-' }}</p>
-        <h2>{{ $konten->get('misi')->judul ?? 'Misi' }}</h2>
-        <ol>
-            @foreach (preg_split('/\r\n|\n/', $konten->get('misi')->isi ?? '') as $misi)
-                @if (trim($misi) !== '')<li>{{ $misi }}</li>@endif
-            @endforeach
-        </ol>
-    </section>
-    <a class="btn btn-block" href="{{ route('publik.hubungi') }}">Hubungi Pemilik</a>
-@endif
+@php
+    $tentang = $konten->get('tentang_kami');
+@endphp
+<header class="kepala">
+    <div class="wrap">
+        <span class="tag">Tentang Kami</span>
+        <h1>{{ $tentang->judul ?? "Lara's Melon Hidroponik" }}</h1>
+        <p>{{ $konten->get('kontak')->isi ?? '' }}</p>
+    </div>
+</header>
+
+<section class="blok">
+    <div class="wrap">
+        @if (! $tentang)
+            <div class="card">Informasi belum tersedia.</div>
+        @else
+            @if ($tentang->gambar)
+                <img class="cover" src="{{ asset('storage/'.$tentang->gambar) }}" alt="Foto Lara's Melon Hidroponik">
+            @endif
+            <article class="card muncul" style="margin-bottom:18px">{!! nl2br(e($tentang->isi)) !!}</article>
+            <div class="grid g2">
+                <article class="card muncul">
+                    <span class="no">V</span>
+                    <h3>Visi</h3>
+                    <p class="muted">{{ $konten->get('visi')->isi ?? '-' }}</p>
+                </article>
+                <article class="card muncul">
+                    <span class="no">M</span>
+                    <h3>Misi</h3>
+                    <ol class="muted" style="padding-left:20px">
+                        @foreach (preg_split('/\r\n|\n/', $konten->get('misi')->isi ?? '') as $misi)
+                            @if (trim($misi) !== '')
+                                <li>{{ $misi }}</li>
+                            @endif
+                        @endforeach
+                    </ol>
+                </article>
+            </div>
+        @endif
+    </div>
+</section>
 @endsection
